@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTBALL ZONE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080e13;
+ color:#f5f7f8;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
+}
+:root{--green:#b5f334;--card:#121d25;--muted:#87939d}
+header{
+ padding:20px 17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#0c151c;
+ border-bottom:1px solid #26343c;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
+.ball{font-size:25px}
+.profile{
+ width:37px;height:37px;border-radius:50%;
+ background:#26343c;display:grid;place-items:center
+}
+nav{
+ display:flex;gap:24px;overflow-x:auto;
+ padding:16px 18px;
+ background:#0c151c;
+ white-space:nowrap;
+}
+nav a{
+ color:#aab4bc;text-decoration:none;
+ font-size:12px;font-weight:bold;
+}
+nav a:first-child{color:var(--green)}
+.container{padding:0 16px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:25px 0 14px
+}
+.section-title h2{font-size:16px}
+.section-title a{font-size:11px;color:var(--green)}
+.hero{
+ margin-top:18px;
+ padding:22px 18px;
+ border-radius:17px;
+ background:
+ linear-gradient(100deg,rgba(5,15,12,.96),rgba(8,25,17,.65)),
+ url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900');
+ background-size:cover;
+ background-position:center;
+ border:1px solid #314532;
+}
+.tag{
+ display:inline-block;
+ background:var(--green);
+ color:#101810;
+ padding:6px 10px;
+ border-radius:5px;
+ font-size:10px;font-weight:bold
+}
+.hero h1{
+ font-size:27px;line-height:1.2;
+ margin:17px 0 8px
+}
+.hero p{font-size:12px;color:#c3cec5}
+.match{
+ background:var(--card);
+ border:1px solid #24333d;
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:12px
+}
+.match-head{
+ display:flex;justify-content:space-between;
+ color:var(--muted);font-size:10px;
+ margin-bottom:18px
+}
+.teams{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ text-align:center
+}
+.team{width:38%}
+.crest{
+ width:43px;height:43px;
+ margin:auto auto 9px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:#24342e;
+ font-size:23px
+}
+.team b{font-size:12px}
+.score{font-size:22px;font-weight:900}
+.score small{font-size:12px;color:var(--muted)}
+.status{
+ text-align:center;color:var(--muted);
+ font-size:10px;margin-top:17px
+}
+.live{color:#ff5757;font-weight:bold}
+.tabs{
+ display:flex;gap:9px;overflow-x:auto;
+ margin-bottom:13px
+}
+.tabs span{
+ padding:9px 14px;
+ border-radius:20px;
+ background:#18242c;
+ font-size:11px;
+ white-space:nowrap
+}
+.tabs span:first-child{
+ background:var(--green);color:#111;font-weight:bold
+}
+.league{
+ background:var(--card);
+ border-radius:13px;padding:15px;
+ border:1px solid #24333d
+}
+.league-head{
+ display:flex;justify-content:space-between;
+ padding-bottom:14px;border-bottom:1px solid #29353e;
+ font-size:12px;font-weight:bold
+}
+.table{
+ width:100%;border-collapse:collapse;
+ font-size:11px;margin-top:12px
+}
+.table th{
+ color:var(--muted);font-weight:normal;
+ padding:10px 3px;text-align:center
+}
+.table td{
+ padding:12px 3px;text-align:center;
+ border-top:1px solid #26333c
+}
+.table td:nth-child(2),.table th:nth-child(2){
+ text-align:left
+}
+.club{font-weight:bold}
+.points{color:var(--green);font-weight:bold}
+.news{
+ display:flex;gap:12px;
+ background:var(--card);
+ padding:11px;border-radius:12px;
+ margin-bottom:11px
+}
+.news-img{
+ width:95px;height:80px;flex-shrink:0;
+ border-radius:9px;
+ background:linear-gradient(135deg,#294d38,#101b25);
+ display:grid;place-items:center;font-size:30px
+}
+.news h3{font-size:12px;line-height:1.5;margin:4px 0}
+.news p{font-size:10px;color:var(--muted)}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101a21;
+ border-top:1px solid #29343c;
+ display:flex;justify-content:space-around;
+ padding:13px 5px 18px;
+ z-index:20
+}
+.bottom a{
+ text-decoration:none;color:#82909a;
+ text-align:center;font-size:10px
+}
+.bottom .active{color:var(--green)}
+.bottom i{display:block;font-style:normal;font-size:20px;margin-bottom:5px}
+footer{
+ text-align:center;color:#75828b;
+ font-size:10px;padding:30px 10px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚽ FOOTBALL <span>ZONE</span></div>
+ <div class="profile">👤</div>
+</header>
+
+<nav>
+ <a href="#home">HOME</a>
+ <a href="#live">LIVE SCORE</a>
+ <a href="#jadwal">JADWAL</a>
+ <a href="#klasemen">KLASEMEN</a>
+ <a href="#berita">BERITA</a>
+</nav>
+
+<div class="container" id="home">
+
+<section class="hero">
+ <span class="tag">FOOTBALL ZONE</span>
+ <h1>THE HOME OF<br>FOOTBALL FANS.</h1>
+ <p>Semua informasi sepak bola dalam satu tempat.</p>
+</section>
+
+
+<div class="section-title" id="live">
+  <h2>🔴 LIVE SCORES</h2>
+  <a href="#jadwal">LIHAT SEMUA →</a>
+</div>
+
+<div class="tabs">
+  <span>Semua</span>
+  <span>Premier League</span>
+  <span>La Liga</span>
+  <span>Serie A</span>
+  <span>Bundesliga</span>
+  <span>Liga Indonesia</span>
+  <span>Champions League</span>
+</div>
+
+<div id="liveMatches">
+  <div class="match">
+    <div class="status">Memuat pertandingan...</div>
+  </div>
+</div>
+
+
+<div class="tabs">
+ <span>Semua</span>
+ <span>Premier League</span>
+ <span>La Liga</span>
+ <span>Serie A</span>
+ </div>
+
+<div class="match">
+ <div class="match-head">
+ <span>PREMIER LEAGUE</span>
+ <span class="live">● CONTOH SKOR</span>
+ </div>
+ <div class="teams">
+ <div class="team">
+ <div class="crest">🔴</div>
+ <b>HOME FC</b>
+ </div>
+ <div class="score">2 <small>-</small> 1</div>
+ <div class="team">
+ <div class="crest">🔵</div>
+ <b>AWAY FC</b>
+ </div>
+ </div>
+ <div class="status">DATA DEMO • BUKAN SKOR LANGSUNG</div>
+</div>
+
+<div class="section-title" id="jadwal">
+ <h2>📅 JADWAL PERTANDINGAN</h2>
+ <a href="#jadwal">SEMUA →</a>
+</div>
+
+<div class="match">
+ <div class="match-head">
+ <span>CONTOH PERTANDINGAN</span>
+ <span>20:00 WIB</span>
+ </div>
+ <div class="teams">
+ <div class="team">
+ <div class="crest">⚪</div>
+ <b>WHITE FC</b>
+ </div>
+ <div class="score">VS</div>
+ <div class="team">
+ <div class="crest">🟡</div>
+ <b>GOLD FC</b>
+ </div>
+ </div>
+ <div class="status">Jadwal contoh • Belum terhubung ke data resmi</div>
+</div>
+
+<div class="section-title" id="klasemen">
+ <h2>🏆 KLASEMEN LIGA</h2>
+ <a href="#klasemen">SELENGKAPNYA →</a>
+</div>
+
+<div class="league">
+ <div class="league-head">
+ <span>🏆 LEAGUE TABLE</span>
+ <span>2026/27</span>
+ </div>
+ <table class="table">
+ <tr>
+ <th>POS</th><th>KLUB</th><th>MAIN</th><th>SG</th><th>PTS</th>
+ </tr>
+ <tr>
+ <td>1</td><td class="club">🔴 Red FC</td><td>10</td><td>+15</td><td class="points">25</td>
+ </tr>
+ <tr>
+ <td>2</td><td class="club">🔵 Blue FC</td><td>10</td><td>+10</td><td class="points">23</td>
+ </tr>
+ <tr>
+ <td>3</td><td class="club">⚪ White FC</td><td>10</td><td>+8</td><td class="points">20</td>
+ </tr>
+ <tr>
+ <td>4</td><td class="club">🟡 Gold FC</td><td>10</td><td>+5</td><td class="points">18</td>
+ </tr>
+ </table>
+ <div class="status">KLASEMEN CONTOH • BUKAN DATA RESMI</div>
+</div>
+
+<div class="section-title" id="berita">
+ <h2>📰 BERITA SEPAK BOLA</h2>
+ <a href="#berita">LAINNYA →</a>
+</div>
+
+<div class="news">
+ <div class="news-img">⚽</div>
+ <div>
+ <p>FOOTBALL NEWS</p>
+ <h3>Ikuti perkembangan dunia sepak bola bersama Football Zone.</h3>
+ <p>Berita dan informasi terbaru</p>
+ </div>
+</div>
+
+<div class="news">
+ <div class="news-img">🏆</div>
+ <div>
+ <p>FOOTBALL UPDATE</p>
+ <h3>Statistik dan persaingan klub di berbagai liga.</h3>
+ <p>Football Zone</p>
+ </div>
+</div>
+
+</div>
+
+<footer>
+ <b>FOOTBALL ZONE</b>
+ <p>One Football, One Passion.</p>
+ <p>© 2026 Football Zone</p>
+</footer>
+
+<div class="bottom">
+ <a href="#home" class="active"><i>⌂</i>Home</a>
+ <a href="#live"><i>◉</i>Live</a>
+ <a href="#jadwal"><i>▣</i>Jadwal</a>
+ <a href="#klasemen"><i>🏆</i>League</a>
+ <a href="#berita"><i>▤</i>News</a>
+</div>
+
+<script>
+async function loadLiveScores() {
+  const container = document.getElementById("liveMatches");
+
+  try {
+    const response = await fetch(
+      "https://sportscore.com/api/widget/matches/?sport=football&limit=20"
+    );
+
+    if (!response.ok) {
+      throw new Error("Server API: " + response.status);
+    }
+
+    const data = await response.json();
+    const matches = data.matches || [];
+
+    if (!matches.length) {
+      container.innerHTML =
+        '<div class="match">Belum ada pertandingan tersedia.</div>';
+      return;
+    }
+
+
+const logoCache = {};
+
+const getLogo = async (teamName) => {
+  if (logoCache[teamName]) return logoCache[teamName];
+
+  try {
+    const response = await fetch(
+      `/.netlify/functions/football?name=${encodeURIComponent(teamName)}`
+    );
+    const data = await response.json();
+    logoCache[teamName] = data.logo || "";
+    return logoCache[teamName];
+  } catch (error) {
+    return "";
+  }
+};
+
+const matchCards = await Promise.all(matches.map(async match => {
+  const home = match.home_team?.name ||
+               match.homeTeam?.name ||
+               match.home || "Home";
+
+  const away = match.away_team?.name ||
+               match.awayTeam?.name ||
+               match.away || "Away";
+
+  const homeLogo = await getLogo(home);
+  const awayLogo = await getLogo(away);
+
+  const homeScore = match.home_score ?? match.homeScore ?? "-";
+  const awayScore = match.away_score ?? match.awayScore ?? "-";
+  const status = match.status || "Pertandingan";
+
+  return `
+    <div class="match">
+      <div class="match-head">
+        <span>${match.competition?.name || "FOOTBALL"}</span>
+        <span>${status}</span>
+      </div>
+      <div class="teams">
+        <div class="team">
+          <div class="crest">
+            ${homeLogo ? `<img src="${homeLogo}" alt="${home}">` : "⚽"}
+          </div>
+          <b>${home}</b>
+        </div>
+        <div class="score">
+          ${homeScore} - ${awayScore}
+        </div>
+        <div class="team">
+          <div class="crest">
+            ${awayLogo ? `<img src="${awayLogo}" alt="${away}">` : "⚽"}
+          </div>
+          <b>${away}</b>
+        </div>
+      </div>
+    </div>
+  `;
+}));
+
+container.innerHTML = matchCards.join("");
+
+
+  } catch (error) {
+    container.innerHTML =
+      '<div class="match">Gagal memuat skor. Periksa koneksi internet dan coba lagi.</div>';
+    console.error(error);
+  }
+}
+
+loadLiveScores();
+setInterval(loadLiveScores, 60000);
+</script>
+
+<div style="text-align:center;padding:15px;font-size:11px">
+  Powered by <a href="https://sportscore.com/"
+  target="_blank" style="color:#b5f334">SportScore</a>
+</div>
+</body>
+
+</body>
+</html>
